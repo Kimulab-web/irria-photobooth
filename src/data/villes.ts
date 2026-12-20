@@ -33,7 +33,7 @@ export const zones: { region: string; villes: Ville[] }[] = [
   },
   {
     region: 'Béarn',
-    villes: [{ nom: 'Pau' }],
+    villes: [{ nom: 'Pau', href: '/location-photobooth-pau/' }],
   },
 ];
 
