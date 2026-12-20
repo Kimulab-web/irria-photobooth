@@ -15,7 +15,7 @@ export const zones: { region: string; villes: Ville[] }[] = [
       { nom: 'Bayonne', href: '/location-photobooth-bayonne/' },
       { nom: 'Biarritz', href: '/location-photobooth-biarritz/' },
       { nom: 'Anglet', href: '/location-photobooth-anglet/' },
-      { nom: 'Saint-Jean-de-Luz' },
+      { nom: 'Saint-Jean-de-Luz', href: '/location-photobooth-saint-jean-de-luz/' },
       { nom: 'Hendaye' },
       { nom: 'Hasparren' },
       { nom: 'Cambo-les-Bains' },
