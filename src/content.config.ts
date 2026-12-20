@@ -34,6 +34,7 @@ const articles = defineCollection({
     tags: z.array(z.string()).default([]),
     readingTime: z.number().optional(),
     draft: z.boolean().default(false),
+    unlisted: z.boolean().default(false),
   }),
 });
 
