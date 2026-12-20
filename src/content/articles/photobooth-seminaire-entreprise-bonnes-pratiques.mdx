@@ -9,6 +9,8 @@ tags: ["entreprise", "séminaire", "photobooth", "guide"]
 draft: false
 ---
 
+import ComparisonTable from '../../components/ui/ComparisonTable.astro';
+
 Depuis quelques années, le photobooth s'est installé dans les séminaires d'entreprise, les soirées de lancement et les arbres de Noël CE. Et pour cause : c'est l'animation qui coche le plus de cases en B2B. Elle crée du lien entre collègues qui ne se parlent pas souvent, elle fabrique un souvenir physique de l'événement, elle anime les temps creux entre deux conférences, et elle laisse une trace visuelle que la boîte peut réutiliser en interne ou sur ses réseaux.
 
 Mais entre un photobooth qui tourne et un photobooth qui **fait vraiment l'événement**, il y a un monde. Chez Irria, on a installé des bornes dans pas mal de séminaires et de soirées d'entreprise au Pays Basque. Voici ce qu'on a appris, les bonnes pratiques qui marchent, et les erreurs qu'on voit revenir.
@@ -45,7 +47,7 @@ Chez nous, cette personnalisation est **systématiquement incluse**. On vous dem
 
 Erreur classique : installer le photobooth dans un coin isolé où personne ne passe. Résultat : 30 tirages sur toute la soirée. L'emplacement idéal est **sur le chemin naturel entre deux moments forts** : entre le bar et la piste de danse, entre l'entrée et la salle de dîner, dans un angle visible du cocktail.
 
-Il faut aussi de la **lumière ambiante suffisante** (ni plein soleil direct ni cave sombre), un **fond uniforme** derrière la borne (mur, tenture, végétation), et de la **place pour 4-6 personnes** devant la borne — vos invités viennent en groupe.
+Il faut aussi de la **lumière ambiante suffisante** (ni plein soleil direct ni cave sombre), un **fond uniforme** derrière la borne (mur, tenture, végétation), et de la **place pour 4-6 personnes** devant la borne, vos invités viennent en groupe.
 
 ### 3. Prévoir un "lanceur" dans les 30 premières minutes
 
@@ -59,7 +61,7 @@ Trop d'organisateurs révèlent le photobooth le jour J et espèrent que les gen
 
 - **Dans l'invitation** : "On vous promet des photos à ramener à la maison grâce à notre photobooth."
 - **Dans le discours d'ouverture** : "Pensez à passer devant la borne photo, les tirages sont pour vous."
-- **Sur un petit panneau** à côté de la borne : "Vos photos à emporter — c'est offert."
+- **Sur un petit panneau** à côté de la borne : "Vos photos à emporter, c'est offert."
 - **Si c'est un public familial** (arbre de Noël CE) : mention explicite "accessoires pour déguisement à disposition".
 
 ### 5. Récupérer les photos numériques après l'événement et les utiliser
@@ -78,7 +80,7 @@ Chez Irria, on envoie systématiquement la galerie HD dans la semaine qui suit l
 
 ### Erreur 1 : prendre un prestataire pas au niveau du reste
 
-Si vous mettez 15 000 € sur un séminaire dans un hôtel 4 étoiles et que vous louez une **tablette sur pied** à 200 € pour le photobooth, vos invités le remarquent. Le photobooth devient le point faible visuel de la soirée. Un budget cohérent avec l'événement, c'est **500 à 900 €** pour une borne qualitative, sur une soirée de séminaire moyen.
+Si vous mettez 15 000 € sur un séminaire dans un hôtel 4 étoiles et que vous louez une **tablette sur pied** à 200 € pour le photobooth, vos invités le remarquent. Le photobooth devient le point faible visuel de la soirée. Un budget cohérent avec l'événement, c'est une borne au design soigné qui s'intègre dans votre scénographie. Chez nous, une prestation complète pour soirée d'entreprise reste **sous les 400 €** : pas une tablette qui jure, une vraie borne vintage installée, autonome, récupérée.
 
 ### Erreur 2 : ne pas personnaliser le template "parce qu'on n'a pas eu le temps"
 
@@ -96,16 +98,20 @@ Pour un événement privé interne, pas de souci. Mais si vous **utilisez ensuit
 
 Si vous avez déjà loué un photobooth pour un mariage, sachez que les codes B2B sont différents :
 
-| | Mariage | Séminaire / soirée pro |
-|---|---|---|
-| Template | Prénoms + date | Logo + nom de l'événement |
-| Accessoires | Chapeaux, lunettes, pancartes "Mr" "Mrs" | Plus sobre, sauf si arbre de Noël CE |
-| Durée | 18h à 2h du matin | Généralement 20h à 1h |
-| Photos | Souvent plusieurs tirages par groupe | Un tirage par personne ou binôme |
-| Fichiers HD | Pour les mariés | Pour la com' interne de la boîte |
-| Branding | Discret, ambiance | Affirmé, c'est un outil marketing |
+<ComparisonTable
+  labelA="Mariage"
+  labelB="Séminaire / soirée pro"
+  rows={[
+    { criterion: "Template", a: "Prénoms + date", b: "Logo + nom de l'événement" },
+    { criterion: "Accessoires", a: "Chapeaux, lunettes, pancartes 'Mr' 'Mrs'", b: "Plus sobre, sauf si arbre de Noël CE" },
+    { criterion: "Durée", a: "18h à 2h du matin", b: "Généralement 20h à 1h" },
+    { criterion: "Photos", a: "Souvent plusieurs tirages par groupe", b: "Un tirage par personne ou binôme" },
+    { criterion: "Fichiers HD", a: "Pour les mariés", b: "Pour la com' interne de la boîte" },
+    { criterion: "Branding", a: "Discret, ambiance", b: "Affirmé, c'est un outil marketing" },
+  ]}
+/>
 
-Chez Irria, nous adaptons l'ensemble de la prestation selon le contexte — même borne vintage en bois, mais template, accessoires et communication calibrés au contexte pro.
+Chez Irria, nous adaptons l'ensemble de la prestation selon le contexte, même borne vintage en bois, mais template, accessoires et communication calibrés au contexte pro.
 
 ## Logistique côté entreprise : ce qu'on vous demande
 

@@ -1,0 +1,160 @@
+---
+/**
+ * Tableau comparatif à 2 colonnes pour articles.
+ * Usage :
+ *   <ComparisonTable
+ *     labelA="Mariage"
+ *     labelB="Séminaire pro"
+ *     rows={[
+ *       { criterion: "Template", a: "Prénoms + date", b: "Logo + nom de l'événement" },
+ *       ...
+ *     ]}
+ *   />
+ */
+interface Row {
+  criterion: string;
+  a: string;
+  b: string;
+}
+
+interface Props {
+  labelA: string;
+  labelB: string;
+  rows: Row[];
+  highlightB?: boolean; // Met en coral la colonne B (par défaut false)
+}
+
+const { labelA, labelB, rows, highlightB = true } = Astro.props;
+---
+
+<div class="cmp-table">
+  <div class="cmp-head">
+    <div class="cmp-head-label cmp-criterion-head"></div>
+    <div class="cmp-head-label cmp-col-a">{labelA}</div>
+    <div class={`cmp-head-label cmp-col-b ${highlightB ? 'is-highlight' : ''}`}>{labelB}</div>
+  </div>
+  {rows.map((row, i) => (
+    <div class={`cmp-row ${i % 2 === 1 ? 'is-alt' : ''}`}>
+      <div class="cmp-criterion">{row.criterion}</div>
+      <div class="cmp-value cmp-col-a">{row.a}</div>
+      <div class={`cmp-value cmp-col-b ${highlightB ? 'is-highlight' : ''}`}>{row.b}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .cmp-table {
+    margin: 36px 0;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgba(27, 18, 13, 0.05),
+      0 14px 32px -18px rgba(27, 18, 13, 0.14);
+    font-size: 15px;
+  }
+
+  .cmp-head {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr 1.3fr;
+    background: var(--ink);
+    color: var(--cream-pale);
+  }
+  .cmp-head-label {
+    padding: 16px 20px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cmp-criterion-head {
+    color: rgba(246, 233, 206, 0.5);
+  }
+  .cmp-head-label.cmp-col-b.is-highlight {
+    background: var(--coral);
+    color: var(--cream-pale);
+  }
+
+  .cmp-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr 1.3fr;
+    border-top: 1px solid var(--line);
+  }
+  .cmp-row.is-alt {
+    background: var(--cream-pale);
+  }
+
+  .cmp-criterion {
+    padding: 16px 20px !important;
+    font-family: 'Lato', sans-serif !important;
+    font-weight: 700 !important;
+    color: var(--ink) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--line);
+  }
+
+  .cmp-value {
+    padding: 16px 20px !important;
+    font-size: 14.5px !important;
+    line-height: 1.5 !important;
+    color: var(--ink-soft) !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+  }
+  .cmp-value.cmp-col-a {
+    border-right: 1px solid var(--line);
+  }
+  .cmp-value.cmp-col-b.is-highlight {
+    background: rgba(240, 119, 74, 0.06);
+    color: var(--ink) !important;
+    font-weight: 500 !important;
+    position: relative;
+  }
+  .cmp-row.is-alt .cmp-value.cmp-col-b.is-highlight {
+    background: rgba(240, 119, 74, 0.1);
+  }
+
+  @media (max-width: 720px) {
+    .cmp-head {
+      display: none;
+    }
+    .cmp-row {
+      grid-template-columns: 1fr;
+      padding: 18px 20px;
+      gap: 12px;
+      border-top: 2px solid var(--line);
+    }
+    .cmp-criterion {
+      padding: 0 !important;
+      font-size: 11px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute) !important;
+      border-right: none;
+    }
+    .cmp-value {
+      padding: 0 !important;
+      position: relative;
+      padding-left: 80px !important;
+    }
+    .cmp-value::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--coral-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .cmp-value.cmp-col-a::before { content: var(--label-a, "A"); }
+    .cmp-value.cmp-col-b::before { content: var(--label-b, "B"); }
+    .cmp-value.cmp-col-a { border-right: none; }
+  }
+</style>
