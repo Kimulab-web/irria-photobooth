@@ -1,8 +1,8 @@
 ---
-import { villes } from '../../data/villes';
+import { villesAvecLiens } from '../../data/villes';
 
 const year = new Date().getFullYear();
-const villesSelection = villes.slice(0, 12);
+const villesSelection = villesAvecLiens.slice(0, 12);
 const gmbUrl = 'https://maps.app.goo.gl/HyviAqNh1noSnyNG9';
 ---
 
@@ -65,7 +65,12 @@ const gmbUrl = 'https://maps.app.goo.gl/HyviAqNh1noSnyNG9';
     <div class="foot-cities" aria-label="Villes desservies">
       <span class="foot-cities__label">On intervient aussi à</span>
       {villesSelection.map((v, i) => (
-        <span class="foot-cities__item">{v}{i < villesSelection.length - 1 ? ' ·' : ''}</span>
+        <span class="foot-cities__item">
+          {v.href
+            ? <a href={v.href}>{v.nom}</a>
+            : v.nom
+          }{i < villesSelection.length - 1 ? ' ·' : ''}
+        </span>
       ))}
     </div>
 
@@ -164,6 +169,16 @@ const gmbUrl = 'https://maps.app.goo.gl/HyviAqNh1noSnyNG9';
     font-variation-settings: "SOFT" 100, "opsz" 9;
     color: var(--coral-soft);
     margin-right: 8px;
+  }
+  .foot-cities__item a {
+    color: rgba(246, 233, 206, 0.85);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(246, 233, 206, 0.3);
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+  .foot-cities__item a:hover {
+    color: var(--coral);
+    border-color: var(--coral);
   }
 
   .foot-bottom {
